@@ -29,7 +29,7 @@ class PhonePeClient:
 
         url = f"{self.s.auth_base_url}/v1/oauth/token"
         # Form-encoded, NOT JSON (per PhonePe docs)
-        form - {
+        form = {
             "client_id": self.s.client_id,
             "client_version": self.s.client_version,
             "client_secret": self.s.client_secret,
