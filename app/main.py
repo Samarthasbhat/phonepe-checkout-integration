@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 app = FastAPI(
     title = "Payflow API",
@@ -7,27 +7,12 @@ app = FastAPI(
     version="1.0.0"
 )
 
-@app.get("/")
-def home():
-    return{
-        "message": "Welcome to PayFlow",
-        "status":"running"
-    }
+class CreateOrderRequest(BaseModel):
+    amount_paise: int = Field(gt=0)
+    note: str | None = None
 
 @app.get("/health")
 def health_check():
     return {
         "status": "healthy"
-    }
-
-class User(BaseModel):
-    name: str
-    email: str
-    phone: str
-
-@app.post("/users")
-def create_user(user: User):
-    return {
-        "message": "User created successfully",
-        "user": user
     }
