@@ -14,6 +14,7 @@ class Settings:
     client_id: str
     client_secret: str
     client_version: str
+    merchant_redirect_url: str
 
 def get_settings() -> Settings:
 
@@ -22,5 +23,8 @@ def get_settings() -> Settings:
         pg_base_url=os.getenv("PHONEPE_PG_BASE_URL", "http://localhost:9000"),
         client_id=os.getenv("PHONEPE_CLIENT_ID", "mock-client-id"),
         client_secret=os.getenv("PHONEPE_CLIENT_SECRET", "mock-client-secret"),
-        client_version=os.getenv("PHONEPE_CLIENT_VERSION", "1")
+        client_version=os.getenv("PHONEPE_CLIENT_VERSION", "1"),
+        merchant_redirect_url=os.getenv(
+            "MERCHANT_REDIRECT_URL", "http://localhost:8000/payment-complete"
+        ),
     )
