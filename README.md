@@ -28,7 +28,7 @@ creation, webhooks, status checks and refunds.
       expiry (`app/phonepe_client.py`)
 - [x] Mock server: token endpoint (form-encoded, as in PhonePe's docs) and a
       create-payment endpoint
-- [ ] Create payment from the client and an order route
+- [x] Create payment from the client and an order route (tested against the mock)
 - [ ] Order state handling (pending / success / failed) and amount validation
 - [ ] Webhook receiver
 - [ ] Order status check as a fallback
